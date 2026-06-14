@@ -40,6 +40,19 @@ Always define the required metadata at the top of the report:
 - **`#code-block(file: "path", snippet: "name", lang: "ext")`**: Displays source code.
   - Use `snippet` to include only parts of a file (see Named Snippets below).
   - Use `lang` for syntax highlighting.
+- **`#lab-table(columns, header, rows, sections)`**: Styled table with gray header (`#808080`, bold white) and optional `sections` for full-width separator rows (`#C0C0C0`). Use `lab-table-config(..)` for global style overrides (same pattern as `code-block-config`).
+  ```typst
+  #import "/lib.typ": lab-table
+  #lab-table(
+    columns: (0.8fr, 2fr, 1.4fr, 1.4fr, 0.8fr),
+    header: ("ID", "Descripcion", "Resultado esperado", "Resultado obtenido", "Estado"),
+    rows: (
+      ("LOGIN-01", "Usuario valido", "Acceso al dashboard", "Login exitoso", "PASS"),
+      ("LOGIN-02", "Usuario no registrado", "Error: credenciales", "Error: username...", "PASS"),
+    ),
+    sections: ((3, 5, "Casos fallidos"),), // (display-row-idx, colspan, label)
+  )
+  ```
 
 #### Named Snippets
 In your source files, wrap code segments with markers:
